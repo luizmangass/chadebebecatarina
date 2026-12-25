@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Bolão da Catarina</title>
+<meta name="description" content="Em que dia a cegonha pousa? Escolha a data e participe do bolão de nascimento da Catarina.">
+<meta property="og:title" content="Bolão da Catarina">
+<meta property="og:description" content="Em que dia a cegonha pousa? Dê o seu palpite.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+[hidden] { display: none !important; } img { max-width: 100%; }
+:root {
+  --sand: #FCE9CF;
+  --sand-deep: #F3D3A6;
+  --sun: #F9C98A;
+  --rose: #D9577A;
+  --rose-soft: #F4A3B5;
+  --brick: #A8483F;
+  --leaf: #5E9B7C;
+  --sea-1: #8FD3E3;
+  --sea-2: #4FB0C9;
+  --sea-3: #2A8BAA;
+  --deep: #1C5F7E;
+  --deep-2: #164F69;
+  --gold: #F6CF6A;
+  --white: #FFFFFF;
+  --card: #FFF8EE;
+  --ink: #3C2A27;
+  --muted: #7A625C;
+  --script: "Dancing Script", "Brush Script MT", cursive;
+  --sans: "Nunito", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--deep); color: var(--ink); font-family: var(--sans); margin: 0; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* topo de areia */
+.top { background: var(--sand); position: relative; overflow: hidden; text-align: center; }
+.top .wrap { position: relative; padding-block: 56px 40px; z-index: 2; }
+.sun { position: absolute; left: 50%; top: 30px; width: 360px; height: 360px; max-width: 90vw; max-height: 90vw; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(circle, var(--sun) 0 58%, rgba(249,201,138,.35) 59% 70%, transparent 71%); z-index: 1; }
+.leaves { position: absolute; top: -10px; width: 170px; height: 170px; z-index: 1; }
+.leaves.l { left: -20px; } .leaves.r { right: -20px; transform: scaleX(-1); }
+.flower { position: absolute; z-index: 1; }
+.eyebrow { font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--brick); font-size: clamp(15px, 3.6vw, 20px); margin: 0; }
+h1 { font-family: var(--script); color: var(--rose); font-size: clamp(64px, 17vw, 128px); line-height: 1; margin: 6px 0 10px; font-weight: 700; }
+.lede { color: var(--brick); font-weight: 700; font-size: clamp(16px, 3.8vw, 20px); max-width: 30ch; margin: 0 auto; text-wrap: balance; line-height: 1.4; }
+.from { color: var(--brick); font-weight: 700; font-size: 14.5px; margin: 14px 0 0; opacity: .85; }
+.menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+.menu a { background: rgba(255,255,255,.75); color: var(--brick); border: 1.5px solid rgba(217,87,122,.25); border-radius: 999px; padding: 10px 18px; font-weight: 800; font-size: 14.5px; text-decoration: none; transition: background .15s, color .15s, transform .15s; }
+.menu a:hover { transform: translateY(-2px); }
+.menu a.on { background: var(--rose); color: var(--white); border-color: var(--rose); }
+.menu a:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.bar { position: fixed; left: 0; right: 0; top: 0; z-index: 15; background: rgba(252,233,207,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 2px 12px rgba(22,79,105,.18); padding-top: calc(8px + env(safe-area-inset-top, 0px)); padding-bottom: 8px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); transform: translateY(-110%); transition: transform .25s ease; }
+.bar.show { transform: none; }
+.bar .menu { margin: 0; gap: 6px; flex-wrap: nowrap; }
+.bar .menu a { padding: 7px 12px; font-size: 13px; white-space: nowrap; }
+.invite { color: var(--white) !important; font-size: 16.5px !important; margin-top: 22px !important; line-height: 1.5; }
+.btn.cta { display: inline-block; width: auto; padding: 14px 34px; margin-top: 18px; text-decoration: none; box-shadow: 0 4px 0 #A83A5A; }
+.btn.line { background: var(--white); color: var(--rose); border: 1.5px solid var(--rose-soft); width: auto; padding: 12px 24px; text-decoration: none; display: inline-block; }
+.quick, .map { background: var(--card); color: var(--ink); border-radius: 26px; padding: 26px 20px; margin: 30px auto 0; max-width: 560px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.quick h3, .map h3 { font-family: var(--script); color: var(--rose); font-size: clamp(30px, 7vw, 38px); margin: 0; font-weight: 700; }
+.quick p, .map p { margin: 0 0 6px; color: var(--muted); font-weight: 700; line-height: 1.5; }
+.quick strong { font-size: 24px; font-weight: 900; color: var(--deep); font-variant-numeric: tabular-nums; user-select: all; margin-top: 4px; }
+.quick span { color: var(--muted); font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+.map-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
+.map { margin-bottom: 10px; }
+.date, #presentes, .map { scroll-margin-top: 70px; }
+.btn.small { width: auto; margin: 0; padding: 11px 18px; font-size: 14.5px; }
+
+/* ondas e bichinhos */
+.waves { position: relative; height: clamp(210px, 24vw, 280px); background: var(--sand); z-index: 3; }
+.waves svg.w { position: absolute; inset: 0; width: 100%; height: 100%; }
+.critter { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.critter svg { display: block; width: 100%; height: auto; }
+.critter:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; border-radius: 12px; }
+.turtle { left: 7%; top: 44%; width: 96px; } .turtle svg { animation: bob 5s ease-in-out infinite; }
+.shark { left: 42%; top: 58%; width: 110px; } .shark svg { animation: swim 7s ease-in-out infinite; }
+.ray { right: 8%; top: 40%; width: 96px; } .ray svg { animation: bob 6s ease-in-out infinite reverse; }
+.fish { right: 27%; top: 62%; width: 40px; } .fish svg { animation: bob 4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-8px) rotate(-3deg); } }
+@keyframes swim { 50% { transform: translateX(18px); } }
+.critter.jump { animation: jump 1.3s cubic-bezier(.3,.6,.4,1); }
+@keyframes jump { 0% { transform: none; } 45% { transform: translateY(-140px) rotate(-28deg); } 58% { transform: translateY(-140px) rotate(14deg); } 100% { transform: none; } }
+.critter.spin { animation: spin 1s ease-in-out; }
+@keyframes spin { 50% { transform: translateY(-34px) rotate(180deg) scale(1.1); } 100% { transform: rotate(360deg); } }
+.critter.dash { animation: dash 1.4s ease-in-out; }
+@keyframes dash { 30% { transform: translateX(-26px); } 65% { transform: translateX(90px); } 100% { transform: none; } }
+.drop { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--white); pointer-events: none; animation: drop .9s ease-out forwards; }
+@keyframes drop { to { transform: translate(var(--dx), var(--dy)) scale(.4); opacity: 0; } }
+.tap-hint { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); color: var(--white); font-weight: 800; font-size: 12.5px; opacity: .9; white-space: nowrap; pointer-events: none; }
+.bubbles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.bubble { position: absolute; bottom: -30px; border: 2px solid rgba(255,255,255,.35); border-radius: 50%; animation: rise linear infinite; }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(-1500px) translateX(20px); opacity: 0; } }
+.sea .wrap { position: relative; z-index: 1; }
+.heart { position: fixed; color: var(--rose); font-size: 22px; pointer-events: none; z-index: 30; animation: float 1.4s ease-out forwards; }
+@keyframes float { to { transform: translate(var(--dx), -160px) scale(1.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .critter, .critter svg, .bubble, .heart { animation: none !important; } .bubbles { display: none; } }
+@media (max-width: 520px) { .shark { left: 38%; width: 86px; } .ray { width: 72px; } .turtle { width: 74px; } .fish { right: 30%; } }
+
+/* fundo do mar */
+.sea { background: linear-gradient(var(--sea-3), var(--deep) 220px, var(--deep-2)); color: var(--white); position: relative; }
+.sea .wrap { padding-block: 8px 48px; }
+.date { text-align: center; }
+.date small { display: block; letter-spacing: .22em; font-weight: 800; font-size: 13px; opacity: .9; }
+.date strong { display: block; font-size: clamp(30px, 7vw, 44px); font-weight: 900; line-height: 1.15; }
+.date em { font-style: normal; color: var(--gold); font-weight: 900; font-size: 20px; }
+.date p { margin: 6px 0 0; color: var(--sea-1); font-weight: 700; font-size: 14.5px; }
+h2 { text-align: center; font-family: var(--script); font-size: clamp(40px, 9vw, 56px); color: var(--rose-soft); margin: 40px 0 4px; font-weight: 700; }
+.sub { text-align: center; color: var(--sea-1); margin: 0 auto 26px; max-width: 46ch; line-height: 1.5; font-weight: 600; }
+
+.setup { background: var(--gold); color: var(--ink); border-radius: 14px; padding: 12px 16px; font-weight: 700; margin: 0 auto 22px; max-width: 640px; font-size: 14px; line-height: 1.45; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.gift { background: var(--card); color: var(--ink); border-radius: 20px; padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 6px; border: 0; text-align: left; font: inherit; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; box-shadow: 0 2px 0 rgba(0,0,0,.08); min-width: 0; }
+.gift:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.18); }
+.gift:focus-visible, .btn:focus-visible, .close:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.gift .ico { width: 44px; height: 44px; border-radius: 14px; background: var(--sand); display: grid; place-items: center; }
+.gift .ico svg { width: 28px; height: 28px; }
+.gift h3 { margin: 6px 0 0; font-size: 17px; font-weight: 900; line-height: 1.25; }
+.gift p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.4; flex: 1; }
+.gift .row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
+.price { font-weight: 900; font-size: 20px; color: var(--deep); font-variant-numeric: tabular-nums; }
+.pill { background: var(--rose); color: var(--white); border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 13px; white-space: nowrap; }
+.gift.free { background: var(--rose-soft); }
+.gift.free .ico { background: var(--card); }
+.gift.free p { color: var(--brick); }
+
+.gift.free .price { font-size: 16px; }
+.gift .row { flex-direction: column; align-items: flex-start; gap: 10px; }
+.gift .price { font-size: 21px; }
+.gift .pill { padding: 8px 16px; font-size: 14px; }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gift { padding: 16px 14px 14px; border-radius: 18px; }
+  .gift h3 { font-size: 15.5px; }
+  .gift p { font-size: 13px; }
+  .gift .price { font-size: 19px; }
+}
+@media (max-width: 340px) { .grid { grid-template-columns: 1fr; } }
+/* fundo do mar */
+.seabed { position: relative; height: 150px; margin-top: -20px; overflow: hidden; }
+.seabed .sand { position: absolute; inset: auto 0 0; width: 100%; height: 70px; }
+.reef { position: absolute; bottom: 14px; }
+.reef svg { display: block; width: 100%; height: auto; }
+.weed svg { transform-origin: 50% 100%; animation: sway 4s ease-in-out infinite; }
+@keyframes sway { 50% { transform: rotate(5deg); } }
+.crab { border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.crab svg { animation: wiggle 2.4s ease-in-out infinite; }
+@keyframes wiggle { 50% { transform: translateY(-2px) rotate(-3deg); } }
+.crab:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 12px; }
+.crab.scuttle { animation: scuttle 1.6s ease-in-out; }
+@keyframes scuttle { 25% { transform: translateX(-30px); } 60% { transform: translateX(40px); } 100% { transform: none; } }
+.horse svg { animation: floaty 3.6s ease-in-out infinite; }
+@keyframes floaty { 50% { transform: translateY(-10px) rotate(4deg); } }
+.horse.hop { animation: hop 1.2s ease-in-out; }
+@keyframes hop { 40% { transform: translateY(-46px) rotate(-12deg); } 70% { transform: translateY(-30px) rotate(8deg); } 100% { transform: none; } }
+@media (max-width: 560px) { .reef.wide-only { display: none; } }
+@media (prefers-reduced-motion: reduce) { .reef svg, .crab, .crab svg { animation: none !important; } }
+.foot { background: var(--sand-deep); color: var(--brick); text-align: center; font-weight: 700; font-size: 14px; }
+.foot .wrap { padding-block: 22px; }
+
+/* janela do Pix */
+.backdrop { position: fixed; inset: 0; background: rgba(12,40,54,.6); display: grid; place-items: center; z-index: 20; padding: 16px; padding-top: max(16px, env(safe-area-inset-top, 0px)); padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+.sheet { background: var(--card); color: var(--ink); border-radius: 24px; width: 100%; max-width: 400px; max-height: 100%; overflow-y: auto; padding: 22px 20px 20px; position: relative; text-align: center; }
+.close { position: absolute; right: 12px; top: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--sand); color: var(--brick); font-size: 20px; font-weight: 900; cursor: pointer; }
+.sheet h4 { margin: 4px 36px 2px; font-size: 19px; font-weight: 900; line-height: 1.25; }
+.sheet .amount { font-size: 30px; font-weight: 900; color: var(--deep); font-variant-numeric: tabular-nums; }
+.field { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px 0 4px; }
+.field label { font-weight: 800; color: var(--muted); }
+.field input { width: 130px; font: inherit; font-size: 22px; font-weight: 900; color: var(--deep); padding: 6px 10px; border-radius: 12px; border: 2px solid var(--sea-1); background: var(--white); text-align: center; }
+#qr { display: grid; place-items: center; margin: 14px auto 8px; background: var(--white); padding: 12px; border-radius: 16px; width: fit-content; }
+#qr img, #qr canvas { display: block; width: 200px; height: 200px; }
+.hint { color: var(--muted); font-size: 13px; margin: 0 0 12px; line-height: 1.45; }
+.code { width: 100%; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: var(--ink); background: var(--white); border: 1px dashed var(--sea-2); border-radius: 12px; padding: 10px; resize: none; height: 70px; word-break: break-all; }
+.btn { width: 100%; border: 0; border-radius: 14px; padding: 14px; font: inherit; font-weight: 900; font-size: 16px; cursor: pointer; background: var(--rose); color: var(--white); margin-top: 10px; }
+.btn.ok { background: var(--leaf); }
+.thanks { font-family: var(--script); color: var(--rose); font-size: 26px; margin: 14px 0 0; }
+.who { color: var(--muted); font-size: 12.5px; margin: 8px 0 0; }
+
+/* bolão */
+.top .wrap { padding-block: 26px 34px; }
+.sun { top: 14px; }
+.stork { width: min(400px, 88vw); margin: 0 auto -6px; position: relative; }
+.stork svg { display: block; width: 100%; height: auto; overflow: visible; animation: glide 6s ease-in-out infinite; }
+.stork .wing { transform-origin: 158px 124px; animation: flap 2.6s ease-in-out infinite; }
+.stork .bundle { transform-origin: 322px 92px; animation: swing 3.4s ease-in-out infinite; }
+@keyframes glide { 50% { transform: translateY(-9px) rotate(-1.5deg); } }
+@keyframes flap { 50% { transform: scaleY(.72); } }
+@keyframes swing { 0%,100% { transform: rotate(5deg); } 50% { transform: rotate(-6deg); } }
+.cloud { position: absolute; width: 130px; z-index: 1; }
+.cloud.a { left: 9%; top: 210px; } .cloud.b { right: 8%; top: 120px; width: 160px; }
+.date { padding-top: 14px; }
+.date p { font-size: 16px; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 10px; }
+.day { font: inherit; color: var(--ink); background: var(--card); border: 0; border-radius: 18px; padding: 12px 6px 11px; display: flex; flex-direction: column; align-items: center; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.12); transition: transform .15s; }
+.day:hover:not(:disabled) { transform: translateY(-3px); }
+.day:focus-visible, .field input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.day small { color: var(--muted); font-weight: 800; font-size: 13px; }
+.day b { font-size: 25px; font-weight: 900; line-height: 1.1; }
+.day .odd { background: var(--deep); color: var(--white); font-weight: 900; font-size: 15px; border-radius: 99px; padding: 3px 11px; margin: 6px 0 7px; font-variant-numeric: tabular-nums; }
+.day .dots { display: flex; gap: 4px; min-height: 10px; }
+.day i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--rose); }
+.day i.on { background: var(--rose); }
+.day.due { background: var(--gold); }
+.day:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+.key { text-align: center; color: var(--white); font-weight: 700; font-size: 14px; margin: 16px 0 0; }
+.panel { background: var(--card); color: var(--ink); border-radius: 26px; padding: 22px; max-width: 680px; margin: 0 auto; line-height: 1.5; }
+.panel dl { margin: 0; } .panel dt { font-weight: 900; color: var(--deep); font-size: 17px; } .panel dd { margin: 2px 0 16px; } .panel dd:last-child { margin: 0; }
+.panel ul { list-style: none; margin: 0; padding: 0; } .panel li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--sand-deep); font-weight: 700; } .panel li:last-child { border: 0; }
+.panel .empty { margin: 0; text-align: center; font-weight: 700; color: var(--muted); }
+.result { background: var(--gold); color: var(--ink); border-radius: 20px; padding: 18px; margin: 22px auto 0; max-width: 680px; text-align: center; font-weight: 800; font-size: 18px; }
+.step { font-weight: 900; text-align: left; margin: 18px 0 6px; }
+.sheet .field input#m-nome { width: 100%; font-size: 17px; text-align: left; padding: 11px 13px; }
+.btn:disabled { opacity: .6; cursor: wait; }
+.msg { font-weight: 800; color: var(--brick); margin: 10px 0 0; line-height: 1.4; }
+.msg.ok { color: #2F7D57; }
+.btn.wa { display: block; text-decoration: none; background: #2F7D57; }
+#palpites, #regras, #confirmados, #encontro { scroll-margin-top: 70px; }
+@media (max-width: 640px) { .leaves { width: 104px; height: 104px; } .cal { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; } .day { padding-inline: 2px; border-radius: 14px; } .cloud.a { left: -30px; } .cloud.b { right: -50px; } }
+#regras { margin-bottom: 22px; }
+@media (prefers-reduced-motion: reduce) { .stork svg, .stork .wing, .stork .bundle { animation: none !important; } }
+</style></head><body>
+<header class="top">
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="cloud a" viewBox="0 0 104 60" aria-hidden="true"><path d="M20 52 C4 52 4 32 20 32 C22 14 48 10 56 24 C68 14 88 22 86 36 C102 36 102 52 88 52Z" fill="#fff" opacity=".85"/></svg><svg class="cloud b" viewBox="0 0 104 60" aria-hidden="true"><path d="M20 52 C4 52 4 32 20 32 C22 14 48 10 56 24 C68 14 88 22 86 36 C102 36 102 52 88 52Z" fill="#fff" opacity=".85"/></svg>
+  <svg class="leaves l" viewBox="0 0 170 170" aria-hidden="true">
+    <g fill="#5E9B7C"><path d="M20 10 C70 30 110 70 130 140 C90 110 50 70 20 10Z"/><path d="M0 40 C50 50 80 90 90 160 C55 125 25 95 0 40Z" opacity=".8"/><path d="M40 0 C95 10 140 40 165 95 C120 75 80 45 40 0Z" opacity=".7"/></g>
+    <g transform="translate(40 40)"><circle r="14" fill="#F4A3B5"/><circle r="5" fill="#D9577A"/></g>
+  </svg>
+  <svg class="leaves r" viewBox="0 0 170 170" aria-hidden="true">
+    <g fill="#5E9B7C"><path d="M20 10 C70 30 110 70 130 140 C90 110 50 70 20 10Z"/><path d="M0 40 C50 50 80 90 90 160 C55 125 25 95 0 40Z" opacity=".8"/><path d="M40 0 C95 10 140 40 165 95 C120 75 80 45 40 0Z" opacity=".7"/></g>
+    <g transform="translate(70 120)"><circle r="14" fill="#F4A3B5"/><circle r="5" fill="#D9577A"/></g>
+  </svg>
+  <div class="wrap">
+    <div class="stork"><svg viewBox="0 0 384 216" role="img" aria-label="Cegonha voando com a Catarina numa trouxinha cor-de-rosa">
+<g class="wing"><path d="M196 116 C214 78 208 40 176 8 C174 24 166 26 160 20 C160 36 152 40 146 36 C148 72 146 96 150 122Z" fill="#D5E1E8"/><path d="M176 8 C174 24 166 26 160 20 C160 36 152 40 146 36 L147 58 C164 56 186 48 199 42 C194 30 186 18 176 8Z" fill="#4A4F66"/></g>
+<g stroke="#E8743B" stroke-width="5" stroke-linecap="round" fill="none"><path d="M100 146 L22 164 l-12 -3"/><path d="M108 151 L34 177 l-12 -1"/></g>
+<path d="M92 122 L38 112 L50 126 L34 134 L52 141 L44 152 L98 148Z" fill="#4A4F66"/>
+<path d="M78 136 C88 108 140 98 188 106 C214 110 224 100 234 84 C242 70 256 60 272 62 C288 64 292 82 280 90 C262 96 258 112 246 128 C228 152 190 164 146 162 C112 160 84 154 78 136Z" fill="#fff"/>
+<path d="M78 136 C100 152 150 152 192 144 C222 138 240 122 254 104 C250 120 246 126 240 134 C222 154 190 164 146 162 C112 160 84 154 78 136Z" fill="#DCE7ED"/>
+<path d="M284 70 L352 88 L283 88 C288 82 288 76 284 70Z" fill="#E8743B"/><path d="M286 80 L352 88 L283 88Z" fill="#C95A28"/>
+<circle cx="272" cy="74" r="2.8" fill="#3C2A27"/><circle cx="268" cy="83" r="3.6" fill="#F4A3B5"/>
+<g class="wing"><path d="M190 120 C194 72 160 32 96 8 C100 22 92 28 82 24 C88 38 80 44 70 42 C78 56 72 62 62 62 C78 92 98 116 128 132 C152 142 184 138 190 120Z" fill="#fff"/><path d="M96 8 C100 22 92 28 82 24 C88 38 80 44 70 42 C78 56 72 62 62 62 C68 74 76 85 85 95 C96 74 116 52 138 32 C126 22 112 14 96 8Z" fill="#4A4F66"/><path d="M106 116 C124 92 142 74 160 62 M128 130 C142 106 156 92 174 82" stroke="#C6D5DE" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g class="bundle"><path d="M322 92 C292 112 280 142 288 168 C296 196 350 198 360 170 C368 144 352 112 322 92Z" fill="#F4A3B5"/><path d="M322 92 C352 112 368 144 360 170 C352 192 322 196 304 186 C338 182 348 140 322 92Z" fill="#E88BA2"/>
+<path d="M322 94 C306 78 298 84 304 94 C308 100 316 98 322 94 C338 78 348 84 341 95 C336 101 328 98 322 94Z" fill="#D9577A"/>
+<circle cx="321" cy="146" r="22" fill="#FBD9C0"/><path d="M299 146 C299 116 343 116 343 146 C334 130 308 130 299 146Z" fill="#FFF8EE"/><path d="M317 130 q4 -8 8 0 q-4 5 -8 0" fill="#D9577A"/>
+<path d="M309 147 q4 4 8 0 M326 147 q4 4 8 0" stroke="#3C2A27" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M317 156 q4 4 8 0" stroke="#A8483F" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="308" cy="154" r="3.5" fill="#F4A3B5"/><circle cx="335" cy="154" r="3.5" fill="#F4A3B5"/>
+<path d="M288 162 C304 178 338 178 361 160 C364 196 296 204 288 168Z" fill="#D9577A"/><path d="M324 190 c-9 -6 -5 -13 0 -8 c5 -5 9 2 0 8Z" fill="#FFF8EE"/></g></svg></div>
+    <p class="eyebrow">Bolão de nascimento da</p>
+    <h1>Catarina</h1>
+    <p class="lede">A cegonha já levantou voo. Em que dia ela pousa?</p>
+    <p class="from" id="from"></p>
+    <nav class="menu" aria-label="Seções">
+      <a href="#palpites" data-sec="palpites">Dar meu palpite</a>
+      <a href="#regras" data-sec="regras">Regras</a>
+      <a href="#confirmados" data-sec="confirmados">Quem já entrou</a>
+    </nav>
+  </div>
+</header>
+
+<div class="waves">
+  <svg class="w" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 C100 25 200 25 300 70 S500 115 600 70 S800 25 900 70 S1100 115 1200 70 V260 H0Z" fill="#8FD3E3"/>
+    <path d="M0 70 C100 25 200 25 300 70 S500 115 600 70 S800 25 900 70 S1100 115 1200 70" fill="none" stroke="#FFFFFF" stroke-width="5" opacity=".85"/>
+    <path d="M0 135 C120 95 240 95 360 135 S600 175 720 135 S960 95 1080 135 S1180 150 1200 140 V260 H0Z" fill="#4FB0C9"/>
+    <path d="M0 135 C120 95 240 95 360 135 S600 175 720 135 S960 95 1080 135 S1180 150 1200 140" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".45"/>
+    <path d="M0 200 C150 165 300 165 450 200 S750 235 900 200 S1140 170 1200 185 V260 H0Z" fill="#2A8BAA"/>
+  </svg>
+  <span class="tap-hint">Toque nos bichinhos</span>
+  <button class="critter turtle" data-critter="turtle" aria-label="Tartaruga"><svg viewBox="0 0 100 64" aria-hidden="true">
+    <ellipse cx="22" cy="50" rx="12" ry="6" fill="#7BB08F" transform="rotate(25 22 50)"/><ellipse cx="70" cy="52" rx="12" ry="6" fill="#7BB08F" transform="rotate(-20 70 52)"/>
+    <ellipse cx="26" cy="18" rx="12" ry="6" fill="#7BB08F" transform="rotate(-25 26 18)"/>
+    <ellipse cx="48" cy="34" rx="30" ry="22" fill="#6E9F6A"/><ellipse cx="48" cy="34" rx="22" ry="15" fill="#8EBC7E"/>
+    <circle cx="40" cy="30" r="5" fill="#6E9F6A"/><circle cx="56" cy="30" r="5" fill="#6E9F6A"/><circle cx="48" cy="40" r="5" fill="#6E9F6A"/>
+    <circle cx="86" cy="30" r="12" fill="#9CCB98"/><circle cx="90" cy="27" r="2" fill="#3C2A27"/><circle cx="92" cy="33" r="2.5" fill="#F4A3B5"/>
+  </svg></button>
+  <button class="critter shark" data-critter="shark" aria-label="Tubarãozinho"><svg viewBox="0 0 120 60" aria-hidden="true">
+    <path d="M10 30 C30 10 80 12 105 28 C80 46 30 48 10 30Z" fill="#8A93C8"/><path d="M20 34 C40 44 80 42 100 32 C80 46 30 48 20 34Z" fill="#E9EBF7"/>
+    <path d="M55 15 L66 0 L70 16Z" fill="#8A93C8"/><path d="M10 30 L0 14 L4 30 L0 46Z" fill="#8A93C8"/>
+    <circle cx="92" cy="27" r="2.2" fill="#3C2A27"/><circle cx="88" cy="33" r="2.5" fill="#F4A3B5"/><path d="M95 33 q3 2 6 0" stroke="#3C2A27" stroke-width="1.4" fill="none"/>
+  </svg></button>
+  <button class="critter ray" data-critter="ray" aria-label="Arraia"><svg viewBox="0 0 100 70" aria-hidden="true">
+    <path d="M50 8 C62 22 98 28 98 34 C88 40 64 44 50 50 C36 44 12 40 2 34 C2 28 38 22 50 8Z" fill="#F4A3B5"/>
+    <path d="M50 48 C52 58 58 64 70 68" stroke="#D9577A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="44" cy="26" r="2" fill="#3C2A27"/><circle cx="56" cy="26" r="2" fill="#3C2A27"/><path d="M46 32 q4 3 8 0" stroke="#3C2A27" stroke-width="1.4" fill="none"/>
+  </svg></button>
+  <button class="critter fish" data-critter="fish" aria-label="Peixinho"><svg viewBox="0 0 40 24" aria-hidden="true"><ellipse cx="16" cy="12" rx="13" ry="8" fill="#F28C8C"/><path d="M28 12 L39 4 L39 20Z" fill="#F28C8C"/><circle cx="9" cy="10" r="1.8" fill="#3C2A27"/></svg></button>
+</div>
+
+<main class="sea">
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="date" id="encontro">
+      <small>DATA PREVISTA</small>
+      <strong>13 de janeiro</strong>
+      <em id="falta"></em>
+      <p id="prazo"></p>
+    </div>
+    <div class="result" id="result" hidden></div>
+
+    <h2 id="palpites">Escolha o dia</h2>
+    <p class="sub">Quanto mais longe do dia 13, maior o prêmio. Toque numa data para ver quanto você ganha.</p>
+    <div class="cal" id="cal"></div>
+    <p class="key">Cada bolinha é uma vaga. Cheia, já tem dono.</p>
+
+    <h2 id="regras">Como funciona</h2>
+    <div class="panel"><dl>
+      <dt>Entrada igual para todos</dt><dd id="r-ticket"></dd>
+      <dt>Acertou o dia, leva o prêmio</dt><dd>O prêmio é a entrada vezes a odd do dia. Se mais de uma pessoa acertar, cada uma recebe o prêmio inteiro.</dd>
+      <dt>Ninguém acertou?</dt><dd>Ganha quem apostou no dia mais próximo, com a odd desse dia. Se dois dias empatarem, vale o mais tarde.</dd>
+      <dt>Que data vale</dt><dd>A do nascimento, com qualquer tipo de parto. Se o parto for marcado antes do fim das apostas, o bolão é cancelado e o dinheiro volta.</dd>
+      <dt>Vagas por dia</dt><dd id="r-vagas"></dd>
+      <dt>Mínimo de palpites</dt><dd id="r-min"></dd>
+      <dt>E o que sobrar?</dt><dd>Fica com os papais da Catarina.</dd>
+    </dl></div>
+
+    <h2 id="confirmados">Quem já entrou</h2>
+    <p class="sub" id="conta"></p>
+    <div class="panel" id="lista"></div>
+    <div style="height:40px"></div>
+  </div>
+  <div class="seabed">
+    <svg class="sand" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C150 14 300 44 450 30 C620 14 760 40 900 28 C1030 18 1120 34 1200 26 V70 H0Z" fill="#F3D3A6"/><path d="M0 50 C200 38 400 58 600 48 C800 38 1000 56 1200 46 V70 H0Z" fill="#EBC48F" opacity=".6"/></svg>
+    <div class="reef weed" style="left:1%;width:40px;bottom:16px"><svg viewBox="0 0 40 110" aria-hidden="true"><g stroke="#5E9B7C" stroke-width="7" stroke-linecap="round" fill="none"><path d="M14 108 C4 84 24 70 12 46 C4 30 16 18 12 4"/><path d="M28 108 C36 88 20 76 30 56 C36 44 28 32 32 22" stroke="#7BB08F"/></g></svg></div>
+    <div class="reef " style="left:7%;width:78px;bottom:14px"><svg viewBox="0 0 80 92" aria-hidden="true"><g stroke="#F08AA4" stroke-width="9" stroke-linecap="round" fill="none"><path d="M40 88 V40"/><path d="M40 62 C40 46 20 46 18 26"/><path d="M40 52 C40 36 60 40 62 18"/><path d="M19 42 L8 32"/><path d="M61 32 L72 24"/><path d="M40 40 V12"/></g></svg></div>
+    <div class="reef " style="left:16%;width:34px;bottom:10px"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M24 40 C8 38 2 24 4 14 C10 4 38 4 44 14 C46 24 40 38 24 40Z" fill="#FBD3DC"/><g stroke="#E58AA0" stroke-width="2" stroke-linecap="round"><path d="M24 39 V8"/><path d="M24 39 L13 10"/><path d="M24 39 L35 10"/><path d="M24 39 L6 18"/><path d="M24 39 L42 18"/></g><rect x="17" y="38" width="14" height="5" rx="2" fill="#E58AA0"/></svg></div>
+    <button class="reef crab" style="left:23%;width:72px;bottom:8px" aria-label="Caranguejo"><svg viewBox="0 0 84 56" aria-hidden="true"><g stroke="#C9432F" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M22 38 L8 44"/><path d="M24 44 L12 53"/><path d="M62 38 L76 44"/><path d="M60 44 L72 53"/><path d="M28 30 L16 20"/><path d="M56 30 L68 20"/><path d="M34 24 L31 12"/><path d="M50 24 L53 12"/></g><circle cx="13" cy="16" r="9" fill="#E8604C"/><circle cx="71" cy="16" r="9" fill="#E8604C"/><path d="M6 10 L14 17" stroke="#C9432F" stroke-width="2.5" stroke-linecap="round"/><path d="M78 10 L70 17" stroke="#C9432F" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="42" cy="36" rx="24" ry="15" fill="#E8604C"/><circle cx="31" cy="11" r="5" fill="#FFFFFF"/><circle cx="53" cy="11" r="5" fill="#FFFFFF"/><circle cx="32" cy="11" r="2.3" fill="#3C2A27"/><circle cx="52" cy="11" r="2.3" fill="#3C2A27"/><circle cx="30" cy="38" r="3" fill="#F4A3B5"/><circle cx="54" cy="38" r="3" fill="#F4A3B5"/><path d="M37 37 q5 4 10 0" stroke="#3C2A27" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+    <div class="reef wide-only" style="left:36%;width:66px;bottom:16px"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 78 C10 70 4 40 12 20 C24 6 56 6 68 20 C76 40 70 70 40 78Z" fill="#F4A3B5"/><g stroke="#D9577A" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M40 76 V16"/><path d="M40 60 L22 30"/><path d="M40 60 L58 30"/><path d="M40 46 L14 40"/><path d="M40 46 L66 40"/></g></svg></div>
+    <div class="reef " style="left:45%;width:40px;bottom:8px"><svg viewBox="0 0 50 48" aria-hidden="true"><path d="M25 3 L31 18 L47 18 L34 28 L39 45 L25 35 L11 45 L16 28 L3 18 L19 18Z" fill="#F6CF6A" stroke="#E8A93E" stroke-width="2.5" stroke-linejoin="round"/><circle cx="25" cy="25" r="2" fill="#E8A93E"/><circle cx="18" cy="21" r="1.5" fill="#E8A93E"/><circle cx="32" cy="21" r="1.5" fill="#E8A93E"/></svg></div>
+    <div class="reef " style="left:53%;width:70px;bottom:16px"><svg viewBox="0 0 80 92" aria-hidden="true"><g stroke="#F2A470" stroke-width="9" stroke-linecap="round" fill="none"><path d="M40 88 V40"/><path d="M40 62 C40 46 20 46 18 26"/><path d="M40 52 C40 36 60 40 62 18"/><path d="M19 42 L8 32"/><path d="M61 32 L72 24"/><path d="M40 40 V12"/></g></svg></div>
+    <button class="reef crab horse" data-move="hop" style="left:59%;width:46px;bottom:62px" aria-label="Cavalo-marinho"><svg viewBox="0 0 56 96" aria-hidden="true"><ellipse cx="40" cy="42" rx="7" ry="11" fill="#F4A3B5"/><path d="M28 16 C38 24 40 36 32 46 C24 56 27 67 33 73 C39 80 36 89 28 89 C22 89 22 81 28 81" fill="none" stroke="#F6CF6A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#E8A93E" stroke-width="2" stroke-linecap="round"><path d="M27 30 l-4 1"/><path d="M28 38 l-4 2"/><path d="M26 48 l-4 1"/><path d="M27 58 l-4 0"/></g><path d="M20 17 H6" stroke="#F6CF6A" stroke-width="6" stroke-linecap="round"/><circle cx="28" cy="14" r="10" fill="#F6CF6A"/><path d="M25 5 L28 0 L31 5 L34 1 L35 8Z" fill="#E8A93E"/><circle cx="27" cy="12" r="2.6" fill="#3C2A27"/><circle cx="31" cy="18" r="2.6" fill="#F4A3B5"/></svg></button>
+    <div class="reef wide-only" style="left:63%;width:32px;bottom:8px"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M6 36 C4 18 16 6 30 8 C42 10 46 22 40 30 C36 36 26 36 24 28 C22 22 30 18 33 23" fill="#FCE9CF" stroke="#E0A86F" stroke-width="3" stroke-linecap="round"/><path d="M6 36 H44" stroke="#E0A86F" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <button class="reef crab" style="left:70%;width:58px;bottom:10px" aria-label="Caranguejinho"><svg viewBox="0 0 84 56" aria-hidden="true"><g stroke="#C9432F" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M22 38 L8 44"/><path d="M24 44 L12 53"/><path d="M62 38 L76 44"/><path d="M60 44 L72 53"/><path d="M28 30 L16 20"/><path d="M56 30 L68 20"/><path d="M34 24 L31 12"/><path d="M50 24 L53 12"/></g><circle cx="13" cy="16" r="9" fill="#E8604C"/><circle cx="71" cy="16" r="9" fill="#E8604C"/><path d="M6 10 L14 17" stroke="#C9432F" stroke-width="2.5" stroke-linecap="round"/><path d="M78 10 L70 17" stroke="#C9432F" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="42" cy="36" rx="24" ry="15" fill="#E8604C"/><circle cx="31" cy="11" r="5" fill="#FFFFFF"/><circle cx="53" cy="11" r="5" fill="#FFFFFF"/><circle cx="32" cy="11" r="2.3" fill="#3C2A27"/><circle cx="52" cy="11" r="2.3" fill="#3C2A27"/><circle cx="30" cy="38" r="3" fill="#F4A3B5"/><circle cx="54" cy="38" r="3" fill="#F4A3B5"/><path d="M37 37 q5 4 10 0" stroke="#3C2A27" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+    <div class="reef " style="left:80%;width:78px;bottom:18px"><svg viewBox="0 0 80 92" aria-hidden="true"><g stroke="#F08AA4" stroke-width="9" stroke-linecap="round" fill="none"><path d="M40 88 V40"/><path d="M40 62 C40 46 20 46 18 26"/><path d="M40 52 C40 36 60 40 62 18"/><path d="M19 42 L8 32"/><path d="M61 32 L72 24"/><path d="M40 40 V12"/></g></svg></div>
+    <div class="reef wide-only" style="left:90%;width:36px;bottom:8px"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M24 40 C8 38 2 24 4 14 C10 4 38 4 44 14 C46 24 40 38 24 40Z" fill="#FBD3DC"/><g stroke="#E58AA0" stroke-width="2" stroke-linecap="round"><path d="M24 39 V8"/><path d="M24 39 L13 10"/><path d="M24 39 L35 10"/><path d="M24 39 L6 18"/><path d="M24 39 L42 18"/></g><rect x="17" y="38" width="14" height="5" rx="2" fill="#E58AA0"/></svg></div>
+    <div class="reef weed" style="left:94%;width:40px;bottom:20px"><svg viewBox="0 0 40 110" aria-hidden="true"><g stroke="#5E9B7C" stroke-width="7" stroke-linecap="round" fill="none"><path d="M14 108 C4 84 24 70 12 46 C4 30 16 18 12 4"/><path d="M28 108 C36 88 20 76 30 56 C36 44 28 32 32 22" stroke="#7BB08F"/></g></svg></div>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">Obrigado por esperar a Catarina com a gente ♥</div></footer>
+
+<div class="backdrop" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="close" id="m-close" aria-label="Fechar">×</button>
+    <h4 id="m-title"></h4>
+    <div class="amount" id="m-amount"></div>
+    <p class="hint" id="m-odd"></p>
+    <p class="step"><label for="m-nome">1. Seu nome</label></p>
+    <div class="field"><input id="m-nome" type="text" autocomplete="name" maxlength="40" placeholder="Como a família te conhece"></div>
+    <button class="btn" id="m-reservar" hidden>Reservar minha vaga</button>
+    <p class="msg" id="m-msg" role="status" hidden></p>
+    <div id="m-resto">
+    <p class="step">2. Avise os papais</p>
+    <a class="btn wa" id="m-wa" href="#" target="_blank" rel="noopener">Enviar palpite no WhatsApp</a>
+    <p class="step" id="m-pagar"></p>
+    <button class="btn" id="m-copy">Copiar código Pix</button>
+    <div id="qr" aria-label="QR Code do Pix"></div>
+    <p class="hint">No celular, cole o código em “Pix Copia e Cola” no app do banco. No computador, escaneie o QR Code.</p>
+    <textarea class="code" id="m-code" readonly aria-label="Código Pix copia e cola"></textarea>
+    <p class="who" id="m-who"></p>
+    </div>
+  </div>
+</div>
+
+<script src="/bolao/qrcode.min.js"></script>
+<script>
+/* ======= CONFIGURAÇÃO (edite aqui) ======= */
+const API = "/api/bolao";       // código em api/bolao.js; os pais administram em /bolao/pais
+const ENTRADA = 20;            // valor de cada palpite, em reais (20 ou 50)
+const MINIMO = 20;             // palpites necessários para as odds valerem
+const FECHA = "2026-12-26";    // último dia para apostar
+let NASCIMENTO = "";         // preenchido pela página dos pais
+let PALPITES = [
+];
+const PIX = { chave: "+5521997610732", nome: "LUIZ MANGAS", exibir: "Manuela Dantas & Luiz Mangas", cidade: "NITEROI" };
+const WHATSAPP = "5521997610732";
+// [data, odd, vagas]. Para nunca faltar dinheiro: odd x vagas menor que MINIMO.
+const DIAS = [
+  ["2026-12-27",19,1],["2026-12-28",18,1],["2026-12-29",17,1],["2026-12-30",16,1],["2026-12-31",15,1],["2027-01-01",14,1],["2027-01-02",13,1],["2027-01-03",12,1],
+  ["2027-01-04",11,1],["2027-01-05",10,1],["2027-01-06",9,2],["2027-01-07",8.5,2],["2027-01-08",8,2],["2027-01-09",7.5,2],["2027-01-10",7,2],
+  ["2027-01-11",6,3],["2027-01-12",5.5,3],["2027-01-13",5,3],["2027-01-14",5.5,3],["2027-01-15",6,3],["2027-01-16",7,2],["2027-01-17",7.5,2],
+  ["2027-01-18",8,2],["2027-01-19",8.5,2],["2027-01-20",9,2]
+];
+/* ========================================= */
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: v % 1 ? 2 : 0 });
+const num = v => v.toLocaleString("pt-BR") + "x";
+const utc = d => Date.parse(d + "T12:00:00Z");
+const fmt = (d, o) => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...o }).format(utc(d));
+const longo = d => fmt(d, { weekday: "long", day: "numeric", month: "long" });
+const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+const aberto = () => hoje <= FECHA && !NASCIMENTO;
+// As vagas são reservadas na hora pelo servidor (api/bolao.js).
+const servidor = !!API;
+const pedir = (url, o) => fetch(url, o).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const chamar = (fn, nome, dia) => fn === "estado"
+  ? pedir(API)
+  : pedir(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ acao: "reservar", nome, dia }) });
+const usados = d => PALPITES.filter(p => p.dia === d).length;
+
+/* ---- Pix (BR Code estático, padrão do Banco Central) ---- */
+const clean = (s, n) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 ]/g, "").toUpperCase().slice(0, n);
+const tlv = (id, v) => id + String(v.length).padStart(2, "0") + v;
+function crc16(s) {
+  let c = 0xFFFF;
+  for (let i = 0; i < s.length; i++) {
+    c ^= s.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF;
+  }
+  return c.toString(16).toUpperCase().padStart(4, "0");
+}
+function pixPayload(valor) {
+  let p = tlv("00", "01")
+    + tlv("26", tlv("00", "br.gov.bcb.pix") + tlv("01", PIX.chave.trim()))
+    + tlv("52", "0000") + tlv("53", "986")
+    + (valor ? tlv("54", valor.toFixed(2)) : "")
+    + tlv("58", "BR") + tlv("59", clean(PIX.nome, 25)) + tlv("60", clean(PIX.cidade, 15))
+    + tlv("62", tlv("05", "BOLAOCATARINA")) + "6304";
+  return p + crc16(p);
+}
+
+
+/* ---- textos ---- */
+$("from").textContent = "Com amor, " + PIX.exibir;
+$("r-ticket").textContent = "Cada palpite custa " + brl(ENTRADA) + ", pagos por Pix. Pode dar mais de um.";
+$("r-min").textContent = "As odds valem com pelo menos " + MINIMO + " palpites pagos. Se não chegarmos lá, os papais combinam novas odds com todo mundo ou devolvem o dinheiro.";
+$("r-vagas").textContent = servidor
+  ? "Cada data tem de 1 a 3 vagas, por ordem de chegada. A vaga é reservada na hora, e o palpite vale depois do Pix. Sem pagamento, os papais podem liberar a vaga."
+  : "Cada data tem de 1 a 3 vagas, por ordem de pagamento. O palpite só vale depois da confirmação dos papais.";
+
+/* ---- tela: redesenhada quando os palpites mudam ---- */
+function desenhar() {
+  const n = Math.round((utc("2027-01-13") - utc(hoje)) / 864e5), ab = aberto();
+  $("falta").textContent = NASCIMENTO ? "Ela chegou!" : n > 1 ? "faltam " + n + " dias" : n === 1 ? "é amanhã!" : n === 0 ? "é hoje!" : "a qualquer momento";
+  $("prazo").textContent = ab ? "Palpites até " + longo(FECHA) + " · Entrada de " + brl(ENTRADA) : "Apostas encerradas. Agora é torcer!";
+  $("conta").textContent = PALPITES.length + " de " + MINIMO + (servidor ? " palpites" : " palpites confirmados");
+  $("lista").innerHTML = PALPITES.length
+    ? "<ul>" + [...PALPITES].sort((a, b) => a.dia < b.dia ? -1 : 1).map(p => `<li><span>${esc(p.nome)}</span><span>${fmt(p.dia, { day: "2-digit", month: "2-digit" })}${servidor ? (p.pago ? " · pago" : " · falta o Pix") : ""}</span></li>`).join("") + "</ul>"
+    : '<p class="empty">Ainda ninguém. Quem vai ser o primeiro?</p>';
+  $("result").hidden = !NASCIMENTO;
+  if (NASCIMENTO) {
+    const valem = servidor ? PALPITES.filter(p => p.pago) : PALPITES, dist = d => Math.abs(utc(d) - utc(NASCIMENTO));
+    const dia = [...new Set(valem.map(p => p.dia))].sort((a, b) => dist(a) - dist(b) || utc(b) - utc(a))[0];
+    const odd = dia && DIAS.find(x => x[0] === dia)[1];
+    $("result").textContent = "Catarina nasceu: " + longo(NASCIMENTO) + "." + (dia ? " Quem ganhou: " + valem.filter(p => p.dia === dia).map(p => p.nome).join(", ") + ". Prêmio de " + brl(odd * ENTRADA) + " para cada." : "");
+  }
+  $("cal").innerHTML = DIAS.map(([d, odd, vagas], i) => {
+    const u = usados(d), livre = Math.max(vagas - u, 0);
+    return `<button class="day${d === "2027-01-13" ? " due" : ""}" id="dia-${i}" data-i="${i}" ${ab && livre ? "" : "disabled"} aria-label="${longo(d)}, odd ${num(odd)}, ${livre} de ${vagas} vagas livres">
+      <small>${fmt(d, { weekday: "short" }).replace(".", "")}</small><b>${fmt(d, { day: "numeric" })}</b><small>${fmt(d, { month: "short" }).replace(".", "")}</small>
+      <span class="odd">${num(odd)}</span><span class="dots">${Array.from({ length: vagas }, (_, k) => `<i class="${k < u ? "on" : ""}"></i>`).join("")}</span></button>`;
+  }).join("");
+}
+let versao = -1;
+function aplicar(r) {
+  if (!r || r.v <= versao) return; // ignora respostas atrasadas
+  versao = r.v;
+  PALPITES = r.palpites.filter(p => DIAS.some(x => x[0] === p.dia)); NASCIMENTO = r.nascimento || "";
+  desenhar();
+}
+const atualizar = () => chamar("estado").then(aplicar).catch(() => {});
+desenhar();
+if (servidor) {
+  atualizar();
+  setInterval(() => { if (!document.hidden) atualizar(); }, 20000);
+}
+
+/* ---- janela ---- */
+const modal = $("modal"), code = $("m-code"), copyBtn = $("m-copy"), nome = $("m-nome");
+let atual = null, lastFocus = null;
+try { nome.value = localStorage.getItem("bolao-nome") || ""; } catch (e) {}
+function link() {
+  if (!atual) return;
+  const [d, odd] = atual;
+  $("m-wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(`Oi! Meu palpite no bolão da Catarina é ${longo(d)}. Entrada de ${brl(ENTRADA)}, odd ${num(odd)}, prêmio de ${brl(odd * ENTRADA)}. Nome: ${nome.value.trim()}`);
+}
+nome.addEventListener("input", () => { link(); try { localStorage.setItem("bolao-nome", nome.value); } catch (e) {} });
+$("cal").addEventListener("click", e => {
+  const b = e.target.closest(".day"); if (!b || b.disabled) return;
+  atual = DIAS[b.dataset.i]; lastFocus = b.id;
+  const [d, odd] = atual;
+  $("m-title").textContent = longo(d);
+  $("m-amount").textContent = "Prêmio de " + brl(odd * ENTRADA);
+  $("m-odd").textContent = brl(ENTRADA) + " de entrada, odd de " + num(odd);
+  $("m-pagar").textContent = "3. Pague " + brl(ENTRADA) + " por Pix";
+  $("m-who").textContent = "Para: " + PIX.exibir;
+  code.value = pixPayload(ENTRADA);
+  $("qr").innerHTML = "";
+  if (window.QRCode) new QRCode($("qr"), { text: code.value, width: 400, height: 400, correctLevel: QRCode.CorrectLevel.M });
+  copyBtn.textContent = "Copiar código Pix"; copyBtn.classList.remove("ok");
+  $("m-reservar").hidden = !servidor; $("m-reservar").disabled = false; $("m-reservar").textContent = "Reservar minha vaga";
+  $("m-resto").hidden = servidor; nome.readOnly = false; msg("");
+  link(); modal.hidden = false; modal.firstElementChild.scrollTop = 0; $("m-close").focus();
+});
+function msg(t, ok) { $("m-msg").textContent = t; $("m-msg").hidden = !t; $("m-msg").classList.toggle("ok", !!ok); }
+$("m-reservar").addEventListener("click", () => {
+  const b = $("m-reservar"), quem = nome.value.trim(), dia = atual[0];
+  if (!quem) { msg("Escreva seu nome para reservar."); nome.focus(); return; }
+  b.disabled = true; b.textContent = "Reservando..."; msg("");
+  chamar("reservar", quem, dia).then(r => {
+    aplicar(r.estado);
+    if (atual[0] !== dia) return;
+    b.textContent = "Reservar minha vaga";
+    if (!r.ok) { b.disabled = false; msg(r.erro); return; }
+    b.hidden = true; nome.readOnly = true; $("m-resto").hidden = false;
+    msg("Vaga reservada! Agora é só avisar e pagar.", true); hearts($("m-msg"));
+  }).catch(() => {
+    atualizar(); if (atual[0] !== dia) return;
+    b.disabled = false; b.textContent = "Reservar minha vaga";
+    msg("A conexão falhou. Antes de tentar de novo, veja se seu nome já aparece em “Quem já entrou”.");
+  });
+});
+function closeModal() { modal.hidden = true; lastFocus && $(lastFocus).focus(); }
+$("m-close").addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+copyBtn.addEventListener("click", () => {
+  const done = () => { copyBtn.textContent = "Código copiado! Agora cole no app do banco"; copyBtn.classList.add("ok"); hearts(copyBtn); };
+  const fb = () => { code.focus(); code.select(); try { if (document.execCommand("copy")) return done(); } catch (e) {} copyBtn.textContent = "Selecione o código abaixo e copie"; };
+  try { navigator.clipboard.writeText(code.value).then(done, fb); } catch (e) { fb(); }
+});
+document.querySelector(".menu").addEventListener("click", e => {
+  const a = e.target.closest("a[data-sec]"); if (!a) return;
+  e.preventDefault();
+  $(a.dataset.sec).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+});
+
+/* ---- bichinhos ---- */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const waves = document.querySelector(".waves");
+function splash(el) {
+  const w = waves.getBoundingClientRect(), r = el.getBoundingClientRect();
+  const x = r.left - w.left + r.width / 2, y = r.top - w.top + r.height * 0.6;
+  for (let i = 0; i < 12; i++) {
+    const d = document.createElement("span"), a = Math.PI * (1.05 + Math.random() * 0.9), dist = 30 + Math.random() * 45;
+    d.className = "drop";
+    d.style.left = x + "px"; d.style.top = y + "px";
+    d.style.setProperty("--dx", Math.cos(a) * dist + "px");
+    d.style.setProperty("--dy", Math.sin(a) * dist + "px");
+    waves.appendChild(d);
+    d.addEventListener("animationend", () => d.remove());
+  }
+}
+const MOVES = { ray: "jump", fish: "jump", turtle: "spin", shark: "dash" };
+function play(el) {
+  const cls = MOVES[el.dataset.critter];
+  if (reduce || el.classList.contains(cls)) return;
+  el.classList.add(cls);
+  if (cls === "jump") splash(el);
+  el.addEventListener("animationend", function h(e) {
+    if (e.target !== el) return;
+    el.classList.remove(cls); el.removeEventListener("animationend", h);
+    if (cls === "jump") splash(el);
+  });
+}
+document.querySelectorAll(".critter").forEach(el => el.addEventListener("click", () => play(el)));
+document.querySelectorAll(".crab").forEach(el => el.addEventListener("click", () => {
+  const mv = el.dataset.move || "scuttle";
+  if (reduce || el.classList.contains(mv)) return;
+  el.classList.add(mv);
+  el.addEventListener("animationend", function h(e) { if (e.target !== el) return; el.classList.remove(mv); el.removeEventListener("animationend", h); });
+}));
+if (!reduce) {
+  const ray = document.querySelector(".ray");
+  setTimeout(() => play(ray), 1200);
+  setInterval(() => { if (!document.hidden) play(ray); }, 7000);
+  const bubbles = document.getElementById("bubbles");
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement("span"), s = 6 + Math.random() * 16;
+    b.className = "bubble";
+    b.style.width = b.style.height = s + "px";
+    b.style.left = Math.random() * 100 + "%";
+    b.style.animationDuration = 9 + Math.random() * 10 + "s";
+    b.style.animationDelay = -Math.random() * 18 + "s";
+    bubbles.appendChild(b);
+  }
+}
+function hearts(btn) {
+  if (reduce) return;
+  const r = btn.getBoundingClientRect();
+  for (let i = 0; i < 10; i++) {
+    const h = document.createElement("span");
+    h.className = "heart"; h.textContent = "♥";
+    h.style.left = r.left + r.width * (0.2 + Math.random() * 0.6) + "px";
+    h.style.top = r.top + "px";
+    h.style.setProperty("--dx", (Math.random() - 0.5) * 120 + "px");
+    h.style.animationDelay = Math.random() * 0.3 + "s";
+    document.body.appendChild(h);
+    h.addEventListener("animationend", () => h.remove());
+  }
+}
+</script>
+</body></html>

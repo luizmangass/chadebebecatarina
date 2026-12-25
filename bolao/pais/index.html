@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Bolão: área dos pais</title>
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#1C5F7E;color:#3C2A27;font:500 16px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:28px 16px 60px}
+h1{font:700 44px/1.1 "Dancing Script",cursive;color:#F4A3B5;text-align:center;margin:0 0 18px}
+section{background:#FFF8EE;border-radius:22px;padding:20px;margin-bottom:16px}
+h2{font-size:18px;font-weight:900;color:#1C5F7E;margin:0 0 8px}p{margin:0 0 12px}
+label{font-weight:700;display:block;margin-bottom:6px}
+input{font:inherit;width:100%;padding:11px 13px;border:2px solid #8FD3E3;border-radius:12px;background:#fff;color:inherit}
+button{font:inherit;font-weight:900;border:0;border-radius:12px;padding:11px 16px;min-height:44px;background:#D9577A;color:#fff;cursor:pointer}
+button.claro{background:#fff;color:#A8483F;border:2px solid #F3D3A6}button.pago{background:#2F7D57}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #F6CF6A;outline-offset:2px}
+form button{width:100%;margin-top:12px}#msg{color:#A8483F;font-weight:700;margin:12px 0 0}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}dt{font-size:14px;color:#7A625C;font-weight:700}dd{margin:0;font-size:24px;font-weight:900;color:#1C5F7E}
+ul{list-style:none;margin:0;padding:0}li{padding:12px 0;border-bottom:1px solid #F3D3A6}li:last-child{border:0}
+li b{display:block;font-weight:900}li div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+a{color:#fff;font-weight:700;display:block;text-align:center}
+</style></head><body><main>
+<h1>Área dos pais</h1>
+<section id="porta"><h2 id="p-titulo">Carregando...</h2><p id="p-texto"></p>
+  <form id="f" hidden><label for="senha">Senha</label><input id="senha" type="password" minlength="8" required><button id="p-ok">Entrar</button></form></section>
+<div id="painel" hidden>
+  <section><dl><div><dt>Palpites</dt><dd id="n"></dd></div><div><dt>Pagos</dt><dd id="np"></dd></div><div><dt>Recebido</dt><dd id="rec"></dd></div><div><dt>Sobra no pior caso</dt><dd id="pior"></dd></div></dl></section>
+  <section><h2>Palpites</h2><p>Marque como pago quando o Pix cair. Só palpite pago concorre.</p><ul id="lista"></ul></section>
+  <section><h2>Catarina nasceu?</h2><label for="data">Data do nascimento</label><input id="data" type="date"><button id="b-data" style="margin-top:12px">Salvar data e mostrar quem ganhou</button></section>
+</div>
+<p id="msg" role="status" style="color:#fff;text-align:center"></p>
+<a href="/bolao">Ver o bolão</a>
+</main><script>
+{
+const API = "/api/bolao", ENTRADA = 20, $ = i => document.getElementById(i);
+const ODD = {}; // mesma tabela do site: 13/01 paga 5x
+[["2026-12-27",19],["2026-12-28",18],["2026-12-29",17],["2026-12-30",16],["2026-12-31",15],["2027-01-01",14],["2027-01-02",13],["2027-01-03",12],["2027-01-04",11],["2027-01-05",10],["2027-01-06",9],["2027-01-07",8.5],["2027-01-08",8],["2027-01-09",7.5],["2027-01-10",7],["2027-01-11",6],["2027-01-12",5.5],["2027-01-13",5],["2027-01-14",5.5],["2027-01-15",6],["2027-01-16",7],["2027-01-17",7.5],["2027-01-18",8],["2027-01-19",8.5],["2027-01-20",9]].forEach(([d, o]) => ODD[d] = o);
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+let senha = "", nova = false;
+const enviar = o => fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ senha, ...o }) }).then(r => r.json());
+const falar = t => { $("msg").textContent = t; };
+function mostrar(e) {
+  $("porta").hidden = true; $("painel").hidden = false;
+  const pagos = e.palpites.filter(p => p.pago), porDia = {};
+  pagos.forEach(p => porDia[p.dia] = (porDia[p.dia] || 0) + ODD[p.dia] * ENTRADA);
+  $("n").textContent = e.palpites.length; $("np").textContent = pagos.length + " de 20";
+  $("rec").textContent = brl(pagos.length * ENTRADA);
+  $("pior").textContent = brl(pagos.length * ENTRADA - Math.max(0, ...Object.values(porDia)));
+  $("data").value = e.nascimento || "";
+  $("lista").replaceChildren(...[...e.palpites].sort((a, b) => a.dia < b.dia ? -1 : 1).map(p => {
+    const li = document.createElement("li"), b = document.createElement("b"), d = document.createElement("div");
+    b.textContent = p.nome + " · " + p.dia.slice(8) + "/" + p.dia.slice(5, 7);
+    const pg = document.createElement("button"), ap = document.createElement("button");
+    pg.textContent = p.pago ? "Pago" : "Marcar como pago"; pg.className = p.pago ? "pago" : "claro"; pg.setAttribute("aria-pressed", p.pago);
+    pg.onclick = () => agir({ acao: "pago", id: p.id, pago: !p.pago }, pg);
+    ap.textContent = "Liberar vaga"; ap.className = "claro";
+    ap.onclick = () => { if (ap.dataset.certeza) return agir({ acao: "apagar", id: p.id }, ap); ap.dataset.certeza = 1; ap.textContent = "Apagar mesmo?"; setTimeout(() => { ap.textContent = "Liberar vaga"; delete ap.dataset.certeza; }, 4000); };
+    d.append(pg, ap); li.append(b, d); return li;
+  }));
+  if (!e.palpites.length) $("lista").innerHTML = "<li>Ainda ninguém.</li>";
+}
+function agir(o, b) {
+  b.disabled = true; falar("");
+  return enviar(o).then(r => { b.disabled = false; if (r.ok) mostrar(r.estado); else falar(r.erro); return r.ok; }).catch(() => { b.disabled = false; falar("A conexão falhou. Tente de novo."); });
+}
+$("b-data").onclick = () => agir({ acao: "nascimento", data: $("data").value }, $("b-data")).then(ok => ok && falar("Data salva."));
+$("f").onsubmit = ev => { ev.preventDefault(); senha = $("senha").value; agir({ acao: nova ? "criar" : "entrar" }, $("p-ok")); };
+fetch(API + "?pais").then(r => { if (!r.ok) throw 0; return r.json(); }).then(r => {
+  nova = !r.temSenha; $("f").hidden = false;
+  $("p-titulo").textContent = nova ? "Crie a senha dos pais" : "Entre com a senha";
+  $("p-texto").textContent = nova ? "É a primeira visita. Escolha uma senha de pelo menos 8 caracteres e guarde bem: não há como recuperar." : "";
+  $("p-ok").textContent = nova ? "Criar senha" : "Entrar";
+  $("senha").autocomplete = nova ? "new-password" : "current-password";
+}).catch(() => { $("p-titulo").textContent = "Não deu para carregar"; $("p-texto").textContent = "Recarregue a página."; });
+setInterval(() => { if (senha && !document.hidden && !$("painel").hidden && !document.querySelector("[data-certeza]") && document.activeElement !== $("data")) enviar({ acao: "entrar" }).then(r => r.ok && mostrar(r.estado)).catch(() => {}); }, 60000);
+}
+</script></body></html>
