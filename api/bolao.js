@@ -6,7 +6,7 @@ import { randomBytes, randomUUID, scryptSync, timingSafeEqual } from "node:crypt
 const ARQUIVO = `bolao/${process.env.VERCEL_ENV || "local"}/estado.json`;
 const FECHA = "2026-12-26"; // último dia para apostar (igual ao do site)
 const VAGAS = {
-  "2026-12-27": 1, "2026-12-28": 1, "2026-12-29": 1, "2026-12-30": 1, "2026-12-31": 1,
+  "2026-12-26": 1, "2026-12-27": 1, "2026-12-28": 1, "2026-12-29": 1, "2026-12-30": 1, "2026-12-31": 1,
   "2027-01-01": 1, "2027-01-02": 1, "2027-01-03": 1, "2027-01-04": 1, "2027-01-05": 1,
   "2027-01-06": 2, "2027-01-07": 2, "2027-01-08": 2, "2027-01-09": 2, "2027-01-10": 2,
   "2027-01-11": 3, "2027-01-12": 3, "2027-01-13": 3, "2027-01-14": 3, "2027-01-15": 3,
@@ -73,6 +73,7 @@ export async function POST(request) {
         if (!nome) throw new Aviso("Escreva seu nome para reservar.");
         if (!Object.hasOwn(VAGAS, dia)) throw new Aviso("Essa data não está no bolão.");
         if (e.nascimento || hoje() > FECHA) throw new Aviso("As apostas já foram encerradas.");
+        if (dia <= hoje()) throw new Aviso("Essa data já fechou. Escolha outro dia.");
         if (e.palpites.filter(x => x.dia === dia).length >= VAGAS[dia]) throw new Aviso("Essa vaga acabou de ser ocupada. Escolha outro dia.");
         e.palpites.push({ id: randomUUID(), nome, dia, pago: false, quando: new Date().toISOString() });
       });

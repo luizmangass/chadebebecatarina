@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "habemuscatarina.vercel.app" }], "destination": "/bolao", "permanent": false }
+  ]
+}

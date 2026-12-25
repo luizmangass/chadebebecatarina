@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Bolão da Catarina</title>
+<title>Habemus Catarina</title>
 <meta name="description" content="Em que dia a cegonha pousa? Escolha a data e participe do bolão de nascimento da Catarina.">
-<meta property="og:title" content="Bolão da Catarina">
+<meta property="og:title" content="Habemus Catarina: bolão do nascimento">
 <meta property="og:description" content="Em que dia a cegonha pousa? Dê o seu palpite.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -248,9 +248,9 @@ h2 { text-align: center; font-family: var(--script); font-size: clamp(40px, 9vw,
 <circle cx="321" cy="146" r="22" fill="#FBD9C0"/><path d="M299 146 C299 116 343 116 343 146 C334 130 308 130 299 146Z" fill="#FFF8EE"/><path d="M317 130 q4 -8 8 0 q-4 5 -8 0" fill="#D9577A"/>
 <path d="M309 147 q4 4 8 0 M326 147 q4 4 8 0" stroke="#3C2A27" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M317 156 q4 4 8 0" stroke="#A8483F" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="308" cy="154" r="3.5" fill="#F4A3B5"/><circle cx="335" cy="154" r="3.5" fill="#F4A3B5"/>
 <path d="M288 162 C304 178 338 178 361 160 C364 196 296 204 288 168Z" fill="#D9577A"/><path d="M324 190 c-9 -6 -5 -13 0 -8 c5 -5 9 2 0 8Z" fill="#FFF8EE"/></g></svg></div>
-    <p class="eyebrow">Bolão de nascimento da</p>
+    <p class="eyebrow">Habemus</p>
     <h1>Catarina</h1>
-    <p class="lede">A cegonha já levantou voo. Em que dia ela pousa?</p>
+    <p class="lede">O bolão do nascimento. Em que dia a cegonha pousa?</p>
     <p class="from" id="from"></p>
     <nav class="menu" aria-label="Seções">
       <a href="#palpites" data-sec="palpites">Dar meu palpite</a>
@@ -312,6 +312,7 @@ h2 { text-align: center; font-family: var(--script); font-size: clamp(40px, 9vw,
       <dt>Ninguém acertou?</dt><dd>Ganha quem apostou no dia mais próximo, com a odd desse dia. Se dois dias empatarem, vale o mais tarde.</dd>
       <dt>Que data vale</dt><dd>A do nascimento, com qualquer tipo de parto. Se o parto for marcado antes do fim das apostas, o bolão é cancelado e o dinheiro volta.</dd>
       <dt>Vagas por dia</dt><dd id="r-vagas"></dd>
+      <dt>Até quando dá para apostar</dt><dd>Cada data aceita palpites até a véspera. O dia 26/12, por exemplo, fecha no dia 25. Palpite feito depois que a Catarina nascer não vale.</dd>
       <dt>Mínimo de palpites</dt><dd id="r-min"></dd>
       <dt>E o que sobrar?</dt><dd>Fica com os papais da Catarina.</dd>
     </dl></div>
@@ -378,7 +379,7 @@ const PIX = { chave: "+5521997610732", nome: "LUIZ MANGAS", exibir: "Manuela Dan
 const WHATSAPP = "5521997610732";
 // [data, odd, vagas]. Para nunca faltar dinheiro: odd x vagas menor que MINIMO.
 const DIAS = [
-  ["2026-12-27",19,1],["2026-12-28",18,1],["2026-12-29",17,1],["2026-12-30",16,1],["2026-12-31",15,1],["2027-01-01",14,1],["2027-01-02",13,1],["2027-01-03",12,1],
+  ["2026-12-26",18,1],["2026-12-27",17.5,1],["2026-12-28",17,1],["2026-12-29",16.5,1],["2026-12-30",16,1],["2026-12-31",15,1],["2027-01-01",14,1],["2027-01-02",13,1],["2027-01-03",12,1],
   ["2027-01-04",11,1],["2027-01-05",10,1],["2027-01-06",9,2],["2027-01-07",8.5,2],["2027-01-08",8,2],["2027-01-09",7.5,2],["2027-01-10",7,2],
   ["2027-01-11",6,3],["2027-01-12",5.5,3],["2027-01-13",5,3],["2027-01-14",5.5,3],["2027-01-15",6,3],["2027-01-16",7,2],["2027-01-17",7.5,2],
   ["2027-01-18",8,2],["2027-01-19",8.5,2],["2027-01-20",9,2]
@@ -449,7 +450,7 @@ function desenhar() {
   }
   $("cal").innerHTML = DIAS.map(([d, odd, vagas], i) => {
     const u = usados(d), livre = Math.max(vagas - u, 0);
-    return `<button class="day${d === "2027-01-13" ? " due" : ""}" id="dia-${i}" data-i="${i}" ${ab && livre ? "" : "disabled"} aria-label="${longo(d)}, odd ${num(odd)}, ${livre} de ${vagas} vagas livres">
+    return `<button class="day${d === "2027-01-13" ? " due" : ""}" id="dia-${i}" data-i="${i}" ${ab && livre && d > hoje ? "" : "disabled"} aria-label="${longo(d)}, odd ${num(odd)}, ${livre} de ${vagas} vagas livres">
       <small>${fmt(d, { weekday: "short" }).replace(".", "")}</small><b>${fmt(d, { day: "numeric" })}</b><small>${fmt(d, { month: "short" }).replace(".", "")}</small>
       <span class="odd">${num(odd)}</span><span class="dots">${Array.from({ length: vagas }, (_, k) => `<i class="${k < u ? "on" : ""}"></i>`).join("")}</span></button>`;
   }).join("");
