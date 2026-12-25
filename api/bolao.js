@@ -1,6 +1,6 @@
 // Bolão da Catarina: guarda os palpites num arquivo privado do Vercel Blob.
 // Cada gravação confere o ETag, então duas pessoas não ficam com a mesma vaga.
-import { get, put } from "@vercel/blob";
+import { get, head, put } from "@vercel/blob";
 import { randomBytes, randomUUID, scryptSync, timingSafeEqual } from "node:crypto";
 
 const ARQUIVO = `bolao/${process.env.VERCEL_ENV || "local"}/estado.json`;
@@ -18,13 +18,23 @@ const hoje = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Pau
 
 async function ler() {
   const r = await get(ARQUIVO, { access: "private", useCache: false });
-  if (!r) return { estado: { v: 0, palpites: [], nascimento: "", senha: null }, etag: null };
-  return { estado: await new Response(r.stream).json(), etag: r.blob.etag };
+  if (!r) return { estado: { v: 0, palpites: [], nascimento: "", senha: null } };
+  return { estado: await new Response(r.stream).json() };
+}
+
+// O ETag da gravação vem do head(): acima de ~1 KB, o get() devolve um ETag "fraco" (W/"..."),
+// que o Blob recusa. É lido antes do conteúdo, então uma mudança no meio só causa nova tentativa.
+async function versaoAtual() {
+  try { return (await head(ARQUIVO)).etag; } catch (e) {
+    if (e?.name === "BlobNotFoundError" || /not found|does not exist/i.test(String(e?.message))) return null;
+    throw e;
+  }
 }
 
 async function mudar(fn) {
   for (let i = 0; i < 8; i++) {
-    const { estado, etag } = await ler();
+    const etag = await versaoAtual();
+    const { estado } = await ler();
     fn(estado); // lança Aviso quando a mudança não é permitida
     estado.v++;
     try {
@@ -38,7 +48,8 @@ async function mudar(fn) {
       await new Promise(r => setTimeout(r, 60 + Math.random() * 200 * (i + 1)));
     }
   }
-  throw new Aviso("Muita gente ao mesmo tempo. Tente de novo.");
+  console.error("Gravação recusada 8 vezes seguidas");
+  throw new Aviso("Não consegui gravar agora. Espere um minuto e tente de novo.");
 }
 
 const publico = e => ({ v: e.v, nascimento: e.nascimento, palpites: e.palpites.map(({ nome, dia, pago }) => ({ nome, dia, pago })) });
