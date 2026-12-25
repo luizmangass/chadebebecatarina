@@ -4,7 +4,7 @@ import { get, head, put } from "@vercel/blob";
 import { randomBytes, randomUUID, scryptSync, timingSafeEqual } from "node:crypto";
 
 const ARQUIVO = `bolao/${process.env.VERCEL_ENV || "local"}/estado.json`;
-const FECHA = "2026-12-26"; // último dia para apostar (igual ao do site)
+const FECHA = "2026-12-27"; // último dia para apostar (igual ao do site)
 const VAGAS = {
   "2026-12-26": 1, "2026-12-27": 1, "2026-12-28": 1, "2026-12-29": 1, "2026-12-30": 1, "2026-12-31": 1,
   "2027-01-01": 1, "2027-01-02": 1, "2027-01-03": 1, "2027-01-04": 1, "2027-01-05": 1,
