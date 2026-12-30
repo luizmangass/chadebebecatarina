@@ -303,17 +303,17 @@ h2 { text-align: center; font-family: var(--script); font-size: clamp(40px, 9vw,
     <h2 id="palpites">Escolha o dia</h2>
     <p class="sub">Quanto mais longe do dia 13, maior o prêmio. Toque numa data para ver quanto você ganha.</p>
     <div class="cal" id="cal"></div>
-    <p class="key">Cada bolinha é uma vaga. Cheia, já tem dono. As odds são provisórias até o fim das apostas.</p>
+    <p class="key">Cada bolinha é uma vaga. Cheia, já tem dono. Cada data fecha na véspera.</p>
 
     <h2 id="regras">Como funciona</h2>
     <div class="panel"><dl>
       <dt>Entrada igual para todos</dt><dd id="r-ticket"></dd>
       <dt>Acertou o dia, leva o prêmio</dt><dd>O prêmio é a entrada vezes a odd do dia. Se mais de uma pessoa acertar, cada uma recebe o prêmio inteiro.</dd>
       <dt>Ninguém acertou?</dt><dd>Ganha quem apostou no dia mais próximo, com a odd desse dia. Se dois dias empatarem, vale o mais tarde.</dd>
-      <dt>Que data vale</dt><dd>A do nascimento, com qualquer tipo de parto. Se o parto for marcado antes do fim das apostas, o bolão é cancelado e o dinheiro volta.</dd>
+      <dt>Que data vale</dt><dd>A do nascimento, com qualquer tipo de parto. Se o parto for marcado ou começar, os papais param as apostas. Os palpites já feitos continuam valendo.</dd>
       <dt>Vagas por dia</dt><dd id="r-vagas"></dd>
-      <dt>Até quando dá para apostar</dt><dd>Cada data aceita palpites até a véspera. O dia 26/12, por exemplo, fecha no dia 25. Palpite feito depois que a Catarina nascer não vale.</dd>
-      <dt>As odds são provisórias até o fechamento</dt><dd id="r-min"></dd>
+      <dt>Até quando dá para apostar</dt><dd>Até a Catarina nascer, mas cada data só aceita palpites até a véspera. O dia 10/01, por exemplo, fecha no dia 9. Palpite feito depois que a Catarina nascer não vale.</dd>
+      <dt>As odds são oficiais</dt><dd id="r-min"></dd>
       <dt>Reajuste de 26/12</dt><dd>As odds foram recalculadas de 20 para 14 palpites pagos, e todas caíram cerca de um terço. Quem apostou antes e não concordar pode pedir o dinheiro de volta aos papais.</dd>
       <dt>E o que sobrar?</dt><dd>Fica com os papais da Catarina.</dd>
     </dl></div>
@@ -372,7 +372,7 @@ h2 { text-align: center; font-family: var(--script); font-size: clamp(40px, 9vw,
 const API = "/api/bolao";       // código em api/bolao.js; os pais administram em /bolao/pais
 const ENTRADA = 20;            // valor de cada palpite, em reais (20 ou 50)
 const MINIMO = 14;             // palpites necessários para as odds valerem
-const FECHA = "2026-12-27";    // último dia para apostar
+const FECHA = "2027-01-19";    // véspera da última data; antes disso, os pais podem parar as apostas
 let NASCIMENTO = "";         // preenchido pela página dos pais
 let PALPITES = [
 ];
@@ -394,7 +394,8 @@ const utc = d => Date.parse(d + "T12:00:00Z");
 const fmt = (d, o) => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...o }).format(utc(d));
 const longo = d => fmt(d, { weekday: "long", day: "numeric", month: "long" });
 const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
-const aberto = () => hoje <= FECHA && !NASCIMENTO;
+let PAUSADO = false;
+const aberto = () => hoje <= FECHA && !NASCIMENTO && !PAUSADO;
 // As vagas são reservadas na hora pelo servidor (api/bolao.js).
 const servidor = !!API;
 const pedir = (url, o) => fetch(url, o).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -428,7 +429,7 @@ function pixPayload(valor) {
 /* ---- textos ---- */
 $("from").textContent = "Com amor, " + PIX.exibir;
 $("r-ticket").textContent = "Cada palpite custa " + brl(ENTRADA) + ", pagos por Pix. Pode dar mais de um.";
-$("r-min").textContent = "Elas dependem de quantas pessoas apostam e só ficam oficiais depois do fim das apostas, em " + fmt(FECHA, { day: "numeric", month: "long" }) + ". As atuais consideram " + MINIMO + " palpites pagos. Com mais gente, podem subir. Com menos, podem cair.";
+$("r-min").textContent = "Valem as odds do calendário, calculadas para " + MINIMO + " palpites pagos. São as mesmas para todo mundo, inclusive para quem entrar agora.";
 $("r-vagas").textContent = servidor
   ? "Cada data tem de 1 a 3 vagas, por ordem de chegada. A vaga é reservada na hora, e o palpite vale depois do Pix. Sem pagamento, os papais podem liberar a vaga."
   : "Cada data tem de 1 a 3 vagas, por ordem de pagamento. O palpite só vale depois da confirmação dos papais.";
@@ -437,8 +438,8 @@ $("r-vagas").textContent = servidor
 function desenhar() {
   const n = Math.round((utc("2027-01-13") - utc(hoje)) / 864e5), ab = aberto();
   $("falta").textContent = NASCIMENTO ? "Ela chegou!" : n > 1 ? "faltam " + n + " dias" : n === 1 ? "é amanhã!" : n === 0 ? "é hoje!" : "a qualquer momento";
-  $("prazo").textContent = ab ? "Palpites até " + longo(FECHA) + " · Entrada de " + brl(ENTRADA) : "Apostas encerradas. Agora é torcer!";
-  $("conta").textContent = PALPITES.length + " de " + MINIMO + (servidor ? " palpites" : " palpites confirmados");
+  $("prazo").textContent = ab ? "Palpites abertos até ela nascer · Entrada de " + brl(ENTRADA) : "Apostas encerradas. Agora é torcer!";
+  $("conta").textContent = PALPITES.length + (PALPITES.length === 1 ? " palpite" : " palpites");
   $("lista").innerHTML = PALPITES.length
     ? "<ul>" + [...PALPITES].sort((a, b) => a.dia < b.dia ? -1 : 1).map(p => `<li><span>${esc(p.nome)}</span><span>${fmt(p.dia, { day: "2-digit", month: "2-digit" })}${servidor ? (p.pago ? " · pago" : " · falta o Pix") : ""}</span></li>`).join("") + "</ul>"
     : '<p class="empty">Ainda ninguém. Quem vai ser o primeiro?</p>';
@@ -460,7 +461,7 @@ let versao = -1;
 function aplicar(r) {
   if (!r || r.v <= versao) return; // ignora respostas atrasadas
   versao = r.v;
-  PALPITES = r.palpites.filter(p => DIAS.some(x => x[0] === p.dia)); NASCIMENTO = r.nascimento || "";
+  PALPITES = r.palpites.filter(p => DIAS.some(x => x[0] === p.dia)); NASCIMENTO = r.nascimento || ""; PAUSADO = !!r.pausado;
   desenhar();
 }
 const atualizar = () => chamar("estado").then(aplicar).catch(() => {});
@@ -477,7 +478,7 @@ try { nome.value = localStorage.getItem("bolao-nome") || ""; } catch (e) {}
 function link() {
   if (!atual) return;
   const [d, odd] = atual;
-  $("m-wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(`Oi! Meu palpite no bolão da Catarina é ${longo(d)}. Entrada de ${brl(ENTRADA)}, odd provisória ${num(odd)}, prêmio de ${brl(odd * ENTRADA)}. Nome: ${nome.value.trim()}`);
+  $("m-wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(`Oi! Meu palpite no bolão da Catarina é ${longo(d)}. Entrada de ${brl(ENTRADA)}, odd ${num(odd)}, prêmio de ${brl(odd * ENTRADA)}. Nome: ${nome.value.trim()}`);
 }
 nome.addEventListener("input", () => { link(); try { localStorage.setItem("bolao-nome", nome.value); } catch (e) {} });
 $("cal").addEventListener("click", e => {
@@ -486,7 +487,7 @@ $("cal").addEventListener("click", e => {
   const [d, odd] = atual;
   $("m-title").textContent = longo(d);
   $("m-amount").textContent = "Prêmio de " + brl(odd * ENTRADA);
-  $("m-odd").textContent = brl(ENTRADA) + " de entrada, odd provisória de " + num(odd);
+  $("m-odd").textContent = brl(ENTRADA) + " de entrada, odd de " + num(odd);
   $("m-pagar").textContent = "3. Pague " + brl(ENTRADA) + " por Pix";
   $("m-who").textContent = "Para: " + PIX.exibir;
   code.value = pixPayload(ENTRADA);

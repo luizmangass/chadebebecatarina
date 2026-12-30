@@ -26,6 +26,7 @@ a{color:#fff;font-weight:700;display:block;text-align:center}
 <div id="painel" hidden>
   <section><dl><div><dt>Palpites</dt><dd id="n"></dd></div><div><dt>Pagos</dt><dd id="np"></dd></div><div><dt>Recebido</dt><dd id="rec"></dd></div><div><dt>Sobra no pior caso</dt><dd id="pior"></dd></div></dl></section>
   <section><h2>Palpites</h2><p>Marque como pago quando o Pix cair. Só palpite pago concorre.</p><ul id="lista"></ul></section>
+  <section><h2 id="t-pausa"></h2><p>Pare quando o parto for marcado ou começar, para ninguém apostar já sabendo.</p><button id="b-pausa"></button></section>
   <section><h2>Catarina nasceu?</h2><label for="data">Data do nascimento</label><input id="data" type="date"><button id="b-data" style="margin-top:12px">Salvar data e mostrar quem ganhou</button></section>
 </div>
 <p id="msg" role="status" style="color:#fff;text-align:center"></p>
@@ -36,17 +37,20 @@ const API = "/api/bolao", ENTRADA = 20, $ = i => document.getElementById(i);
 const ODD = {}; // mesma tabela do site: ver bolao/index.html
 [["2026-12-26",12],["2026-12-27",11.75],["2026-12-28",11.25],["2026-12-29",11],["2026-12-30",10.75],["2026-12-31",10],["2027-01-01",9.25],["2027-01-02",8.75],["2027-01-03",8],["2027-01-04",7.25],["2027-01-05",6.75],["2027-01-06",6],["2027-01-07",5.75],["2027-01-08",5.25],["2027-01-09",5],["2027-01-10",4.75],["2027-01-11",4],["2027-01-12",3.75],["2027-01-13",3.25],["2027-01-14",3.75],["2027-01-15",4],["2027-01-16",4.75],["2027-01-17",5],["2027-01-18",5.25],["2027-01-19",5.75],["2027-01-20",6]].forEach(([d, o]) => ODD[d] = o);
 const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
-let senha = "", nova = false;
+let senha = "", nova = false, pausado = false;
 const enviar = o => fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ senha, ...o }) }).then(r => r.json());
 const falar = t => { $("msg").textContent = t; };
 function mostrar(e) {
   $("porta").hidden = true; $("painel").hidden = false;
   const pagos = e.palpites.filter(p => p.pago), porDia = {};
   pagos.forEach(p => porDia[p.dia] = (porDia[p.dia] || 0) + ODD[p.dia] * ENTRADA);
-  $("n").textContent = e.palpites.length; $("np").textContent = pagos.length + " de 14";
+  $("n").textContent = e.palpites.length; $("np").textContent = pagos.length;
   $("rec").textContent = brl(pagos.length * ENTRADA);
   $("pior").textContent = brl(pagos.length * ENTRADA - Math.max(0, ...Object.values(porDia)));
   $("data").value = e.nascimento || "";
+  pausado = !!e.pausado;
+  $("t-pausa").textContent = pausado ? "Apostas paradas" : "Apostas abertas";
+  $("b-pausa").textContent = pausado ? "Reabrir apostas" : "Parar apostas";
   $("lista").replaceChildren(...[...e.palpites].sort((a, b) => a.dia < b.dia ? -1 : 1).map(p => {
     const li = document.createElement("li"), b = document.createElement("b"), d = document.createElement("div");
     b.textContent = p.nome + " · " + p.dia.slice(8) + "/" + p.dia.slice(5, 7);
@@ -63,6 +67,7 @@ function agir(o, b) {
   b.disabled = true; falar("");
   return enviar(o).then(r => { b.disabled = false; if (r.ok) mostrar(r.estado); else falar(r.erro); return r.ok; }).catch(() => { b.disabled = false; falar("A conexão falhou. Tente de novo."); });
 }
+$("b-pausa").onclick = () => agir({ acao: "pausar", pausado: !pausado }, $("b-pausa"));
 $("b-data").onclick = () => agir({ acao: "nascimento", data: $("data").value }, $("b-data")).then(ok => ok && falar("Data salva."));
 $("f").onsubmit = ev => { ev.preventDefault(); senha = $("senha").value; agir({ acao: nova ? "criar" : "entrar" }, $("p-ok")); };
 fetch(API + "?pais").then(r => { if (!r.ok) throw 0; return r.json(); }).then(r => {

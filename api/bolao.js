@@ -4,7 +4,7 @@ import { get, head, put } from "@vercel/blob";
 import { randomBytes, randomUUID, scryptSync, timingSafeEqual } from "node:crypto";
 
 const ARQUIVO = `bolao/${process.env.VERCEL_ENV || "local"}/estado.json`;
-const FECHA = "2026-12-27"; // último dia para apostar (igual ao do site)
+const FECHA = "2027-01-19"; // último dia para apostar (igual ao do site)
 const VAGAS = {
   "2026-12-26": 1, "2026-12-27": 1, "2026-12-28": 1, "2026-12-29": 1, "2026-12-30": 1, "2026-12-31": 1,
   "2027-01-01": 1, "2027-01-02": 1, "2027-01-03": 1, "2027-01-04": 1, "2027-01-05": 1,
@@ -52,7 +52,7 @@ async function mudar(fn) {
   throw new Aviso("Não consegui gravar agora. Espere um minuto e tente de novo.");
 }
 
-const publico = e => ({ v: e.v, nascimento: e.nascimento, palpites: e.palpites.map(({ nome, dia, pago }) => ({ nome, dia, pago })) });
+const publico = e => ({ v: e.v, nascimento: e.nascimento, pausado: !!e.pausado, palpites: e.palpites.map(({ nome, dia, pago }) => ({ nome, dia, pago })) });
 const dosPais = e => ({ ...publico(e), palpites: e.palpites });
 
 const embaralhar = (senha, sal) => scryptSync(senha, sal, 32);
@@ -83,7 +83,7 @@ export async function POST(request) {
       const e = await mudar(e => {
         if (!nome) throw new Aviso("Escreva seu nome para reservar.");
         if (!Object.hasOwn(VAGAS, dia)) throw new Aviso("Essa data não está no bolão.");
-        if (e.nascimento || hoje() > FECHA) throw new Aviso("As apostas já foram encerradas.");
+        if (e.nascimento || e.pausado || hoje() > FECHA) throw new Aviso("As apostas já foram encerradas.");
         if (dia <= hoje()) throw new Aviso("Essa data já fechou. Escolha outro dia.");
         if (e.palpites.filter(x => x.dia === dia).length >= VAGAS[dia]) throw new Aviso("Essa vaga acabou de ser ocupada. Escolha outro dia.");
         e.palpites.push({ id: randomUUID(), nome, dia, pago: false, quando: new Date().toISOString() });
@@ -107,6 +107,7 @@ export async function POST(request) {
     }
     const mudancas = {
       pago: e => { const x = e.palpites.find(x => x.id === p.id); if (!x) throw new Aviso("Esse palpite não existe mais."); x.pago = p.pago === true; },
+      pausar: e => { e.pausado = p.pausado === true; },
       apagar: e => { e.palpites = e.palpites.filter(x => x.id !== p.id); },
       nascimento: e => {
         const d = String(p.data || "");
